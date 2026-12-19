@@ -1,0 +1,12 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover tests
+      - run: shellcheck -x -S warning scripts/*.sh traffic/*.sh
+      - run: scripts/configure.sh && docker compose config -q

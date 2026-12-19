@@ -23,6 +23,8 @@ die() { echo "ERROR: $*" >&2; exit 1; }
 # True when interface $1 in the UERANSIM container holds address $2.
 ue_ready() { docker exec "$UERANSIM" ip -4 -o addr show "$1" 2>/dev/null | grep -qF " $2/"; }
 
+kill_iperf() { docker exec "$UERANSIM" pkill -9 iperf3 >/dev/null 2>&1 || true; }
+
 require_ues() {
     if ! ue_ready "$TC_IFACE_UE1" "$UE1_IP" || ! ue_ready "$TC_IFACE_UE2" "$UE2_IP"; then
         die "The UEs are not connected. Run scripts/start.sh, then scripts/status.sh."

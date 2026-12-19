@@ -89,11 +89,10 @@ if [ $have_gtp5g -eq 0 ]; then
     git clone -q --depth 1 -b "v$GTP5G_VERSION" https://github.com/free5gc/gtp5g.git "$src"
     [ "$(git -C "$src" rev-parse HEAD)" = "$GTP5G_COMMIT" ] || { echo "Unexpected gtp5g commit" >&2; exit 1; }
     make -C "$src"
-    sudo make -C "$src" install
+    sudo make -C "$src" install      # also loads it at boot (/etc/modules-load.d/gtp5g.conf)
     rm -rf "$src"
 fi
 sudo modprobe gtp5g
-echo gtp5g | sudo tee /etc/modules-load.d/gtp5g.conf >/dev/null
 
 if ! docker info >/dev/null 2>&1; then
     sudo usermod -aG docker "$USER"

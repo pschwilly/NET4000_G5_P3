@@ -1,0 +1,17 @@
+5G Network Slicing with Reinforcement Learning
+Copyright 2026 Jayden Côté, Patrick Schwilden, Karar Alfaris, Nicolas Gagnon
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+docker-compose.yaml and the files in config/templates/ are modified from
+free5gc-compose v4.2.0 (https://github.com/free5gc/free5gc-compose),
+Copyright 2019 Communication Service/Software Laboratory, National Chiao Tung
+University, licensed under the Apache License, Version 2.0. Main changes: two
+UPFs and two slices, a separate data network, fixed and configurable addresses,
+an iperf3 server, two UEs, and removal of the non-3GPP access services.
+
+The following are downloaded during setup and are not part of this repository.
+Each keeps its own licence: free5GC images (Apache-2.0), gtp5g (GPL), UERANSIM
+(GPL-3.0), iperf3 (BSD-3-Clause), MongoDB 4.4 (SSPL-1.0), Docker.
+
+The report in docs/report/ is the work of its authors and is included unchanged.

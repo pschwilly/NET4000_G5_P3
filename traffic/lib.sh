@@ -2,8 +2,6 @@
 # shellcheck shell=bash
 . "$(dirname "${BASH_SOURCE[0]}")/../scripts/lib.sh"
 
-kill_iperf() { docker exec "$UERANSIM" pkill -9 iperf3 >/dev/null 2>&1 || true; }
-
 stop_traffic() {
     trap - INT TERM
     echo "Stopping all traffic..."
