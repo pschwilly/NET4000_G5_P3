@@ -23,4 +23,23 @@ Compose 2.36.0 is the first release that accepts `interface_name`, which fixes t
 
 Ubuntu 20.04 reached the end of standard support in 2025. Keep the machine off untrusted networks.
 
-<!-- TESTED -->
+## What has been tested
+
+In December 2026, on the project's own VM with the versions above, from a clean clone with an empty database, a separate home folder, and different names, addresses and ports than the defaults:
+
+- Image build, start, UE registration and `scripts/status.sh`
+- 40 Mbit/s of traffic on each slice at once, each through its own UPF
+- Rate limits: a 10 Mbit limit held a 40 Mbit/s flow to 9.6 Mbit/s
+- `scripts/run_experiment.sh` with the heuristic, RL and monitor controllers, steady and random traffic, and saving and reloading the Q-table. These were runs of under a minute
+- `scripts/baseline_test.sh`, with 2 s per test
+- `scripts/stop.sh`, a restart, and `scripts/stop.sh --purge`
+- Compiling gtp5g 0.9.16 from a fresh download
+
+An earlier test run crashed the VM before two safeguards were added. See [troubleshooting](troubleshooting.md#the-host-freezes-or-reboots). No crash has occurred since, but only a few start and stop cycles have been run.
+
+Not tested:
+
+- **A fresh Ubuntu installation**, or any other machine, Ubuntu version or kernel
+- The parts of `scripts/install.sh` that install software. Only `--check` was run, on a machine that already had everything
+- A live run of this repository with the default settings. They were only validated, and match the configuration of the original deployment
+- Long runs, including the full 30-minute schedule and RL training
