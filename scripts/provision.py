@@ -16,14 +16,14 @@ from pathlib import Path
 
 TEMPLATES = Path(__file__).resolve().parent.parent / "config" / "templates"
 
-# Per-UE subscription values used in the original environment.
+# Per-UE subscription values used in the original environment, with one change:
+# both UEs use offline charging. With online charging, free5GC blocks traffic
+# while it re-grants quota, which would distort throughput (docs/changes.md).
 UES = [
     {"file": "uecfg_ue1.yaml", "default_slice": True, "5qi": 9, "precedence": 128,
-     "qos": {"5qi": 8, "mbr": "208 Mbps", "gbr": "108 Mbps"},
-     "charging": "Offline", "quota": ("0", "0")},
+     "qos": {"5qi": 8, "mbr": "208 Mbps", "gbr": "108 Mbps"}},
     {"file": "uecfg_ue2.yaml", "default_slice": False, "5qi": 8, "precedence": 127,
-     "qos": {"5qi": 7, "mbr": "407 Mbps", "gbr": "207 Mbps"},
-     "charging": "Online", "quota": ("100000", "5000")},
+     "qos": {"5qi": 7, "mbr": "407 Mbps", "gbr": "207 Mbps"}},
 ]
 
 
@@ -40,7 +40,7 @@ def subscription(ue):
     slice_id, nssai = f"{sst:02x}{sd}", {"sst": sst, "sd": sd}
     qos = ue["qos"]
     flow = {"snssai": slice_id, "dnn": dnn, "qosRef": 1}
-    charging = {"snssai": slice_id, "chargingMethod": ue["charging"], "unitCost": "1", "ueId": supi}
+    charging = {"snssai": slice_id, "chargingMethod": "Offline", "quota": "0", "unitCost": "1", "ueId": supi}
     unencrypted = {"encryptionKey": 0, "encryptionAlgorithm": 0}
 
     return supi, plmn, {
@@ -82,8 +82,8 @@ def subscription(ue):
         "QosFlows": [{**flow, "5qi": qos["5qi"], "mbrUL": qos["mbr"], "mbrDL": qos["mbr"],
                       "gbrUL": qos["gbr"], "gbrDL": qos["gbr"]}],
         "ChargingDatas": [
-            {**charging, "dnn": "", "filter": "", "quota": ue["quota"][0]},
-            {**charging, "dnn": dnn, "qosRef": 1, "filter": "0.0.0.0/0", "quota": ue["quota"][1]},
+            {**charging, "dnn": "", "filter": ""},
+            {**charging, "dnn": dnn, "qosRef": 1, "filter": "0.0.0.0/0"},
         ],
     }
 
